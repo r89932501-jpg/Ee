@@ -81,33 +81,12 @@ jobs:
                   tag = '<link rel="stylesheet" href="' + rel + '">'
                   if "</head>" in html.lower():
                       pos = html.lower().find("</head>")
-                      html = html[:pos] + tag + "\n" + html[pos:]
+                      html = html[:pos] + tag + "\\n" + html[pos:]
                   else:
-                      html = tag + "\n" + html
+                      html = tag + "\\n" + html
                   with open(path, "w", encoding="utf-8") as f:
                       f.write(html)
           print("Unified theme attached to all HTML pages")
-          PY
-      - name: Add salary calculator page and app shortcut
-        run: |
-          python - <<'PY'
-          import os, shutil
-          if not os.path.isfile("salary.html"):
-              raise SystemExit("salary.html is missing")
-          shutil.copy2("salary.html", "site/salary.html")
-          index_path = "site/index.html"
-          with open(index_path, "r", encoding="utf-8") as f:
-              html = f.read()
-          marker = 'id="profile-salary-shortcut"'
-          if marker not in html:
-              shortcut = '<a id="profile-salary-shortcut" href="salary.html" style="position:fixed;z-index:99999;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));display:block;padding:12px 16px;border-radius:999px;background:#42b8b0;color:#062326;font:800 14px -apple-system,BlinkMacSystemFont,system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 18px #0006">₽ Зарплата</a>'
-              pos = html.lower().rfind("</body>")
-              if pos < 0:
-                  raise SystemExit("Cannot find </body> in index.html")
-              html = html[:pos] + shortcut + html[pos:]
-              with open(index_path, "w", encoding="utf-8") as f:
-                  f.write(html)
-          print("Salary page copied and shortcut added to the main app")
           PY
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
